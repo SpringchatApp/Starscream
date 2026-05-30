@@ -67,14 +67,8 @@ public struct HTTPWSHeader {
         req.setValue(HTTPWSHeader.versionValue, forHTTPHeaderField: HTTPWSHeader.versionName)
         req.setValue(secKeyValue, forHTTPHeaderField: HTTPWSHeader.keyName)
         
-		if req.allHTTPHeaderFields?["Cookie"] == nil {
-            if let cookies = HTTPCookieStorage.shared.cookies(for: url), !cookies.isEmpty {
-                let headers = HTTPCookie.requestHeaderFields(with: cookies)
-                for (key, val) in headers {
-                    req.setValue(val, forHTTPHeaderField: key)
-                }
-            }
-	     }
+        // SpringchatCore fork: HTTPCookieStorage.shared read removed.
+        // Embedded SDKs must not read host-process cookies — see fork rationale.
         
         if supportsCompression {
             let val = "permessage-deflate; client_max_window_bits; server_max_window_bits=15"

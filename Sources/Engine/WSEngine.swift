@@ -187,11 +187,8 @@ FrameCollectorDelegate, HTTPHandlerDelegate {
             canSend = true
             mutex.signal()
             compressionHandler?.load(headers: headers)
-            if let url = request.url {
-                HTTPCookie.cookies(withResponseHeaderFields: headers, for: url).forEach {
-                    HTTPCookieStorage.shared.setCookie($0)
-                }
-            }
+            // SpringchatCore fork: HTTPCookieStorage.shared write removed.
+            // Embedded SDKs must not mutate host-process cookies — see fork rationale.
 
             broadcast(event: .connected(headers))
         case .failure(let error):
